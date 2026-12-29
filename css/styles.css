@@ -85,3 +85,27 @@
 
 .creator{display:block;margin-top:9px;font-size:9px;opacity:.65;letter-spacing:.3px}
 @media screen and (max-width:650px){.sidebar-bottom{display:block;padding:6px 4px 0}.sidebar-bottom>:not(.creator){display:none}.creator{margin:0}}
+
+/* V5.4: celular */
+@media screen and (max-width:650px){
+html,body{overflow-x:hidden}.layout,.main,.view,.panel{min-width:0;max-width:100%}
+.sidebar{height:auto;padding:calc(10px + env(safe-area-inset-top)) 10px 8px;border-radius:0 0 22px 22px}
+.nav{grid-template-columns:repeat(4,minmax(0,1fr));display:grid;overflow:visible;gap:5px}
+.nav-item{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;white-space:normal;text-align:center;font-size:10px;line-height:1.15;padding:7px 2px;background:#ffffff12}
+.nav-icon{width:auto;font-size:18px}.sidebar-bottom{text-align:center}
+.main{width:100%;padding:12px 10px 0}.top-date{display:none}
+input,select,.fields input,.fields select,#capture-table input{font-size:16px!important;min-width:0;max-width:100%}
+.btn{min-height:42px}.actions{flex-wrap:wrap}.actions .btn{flex:1 1 130px;text-align:center}
+.fields,.fields.single,#view-config .fields{grid-template-columns:minmax(0,1fr)}
+#view-config .fields label:nth-child(n){grid-column:auto}
+.tax-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#capture-table tbody{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#capture-table tr{min-width:0}
+.data-table,.expense-table{min-width:0}.data-table th,.data-table td,#days-list td{padding:7px 4px;font-size:10px;overflow-wrap:anywhere}
+.date-cell{white-space:normal}
+.expense-table,.expense-table tbody,.expense-table tr,.expense-table td{display:block;width:100%}.expense-table thead{display:none}
+.expense-table tr{border:1px solid var(--line);border-radius:12px;padding:8px;margin-bottom:8px}.expense-table td{border:0;padding:2px 4px;overflow-wrap:anywhere}
+.report-head,.month-info,.body-copy,.path-example{overflow-wrap:anywhere}
+.step-nav{padding-bottom:calc(8px + env(safe-area-inset-bottom))}.step-nav .btn{padding:10px 16px}
+.toast{left:12px;right:12px;bottom:calc(70px + env(safe-area-inset-bottom));text-align:center}
+}
+@media screen and (max-width:650px),screen and (max-height:500px){#capture-table,#days-list,#report-preview,#expenses-list,#months-list{max-height:none;min-height:0}}

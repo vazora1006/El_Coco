@@ -1,0 +1,14 @@
+DATOS DE COPIAS EL COCO
+
+El archivo copias-el-coco.json contiene la información del negocio.
+No lo edites manualmente mientras la aplicación esté abierta.
+Puedes copiar esta carpeta para crear respaldos.
+
+Para conectar esta carpeta:
+1. Abre index.html en Chrome o Edge.
+2. Entra a "Carpeta de datos".
+3. Pulsa "Elegir carpeta de datos".
+4. Selecciona ESTA carpeta llamada "Datos".
+5. Autoriza el acceso.
+
+La aplicación escribirá y actualizará copias-el-coco.json aquí.

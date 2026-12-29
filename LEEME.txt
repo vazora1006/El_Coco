@@ -1,0 +1,33 @@
+COPIAS EL COCO — VERSIÓN 5
+
+NUEVO EN V5
+- Configuración (engranaje): datos del contribuyente y días de operación.
+- Lista de días habilitados en lugar de calendario.
+- Registros en días deshabilitados: se conservan, se marcan y suman en los totales.
+
+PASAR DATOS DE V4
+Antes de actualizar, descarga un respaldo en V4. Copia tu archivo copias-el-coco.json
+a la carpeta Datos de V5 (reemplazando el vacío) y elige esa carpeta.
+
+NUEVO EN V4
+- Apartado Compras y gastos.
+- Cada registro incluye fecha, concepto, importe, folio del ticket y observaciones opcionales.
+- Los gastos se desglosan por mes y aparecen en el reporte PDF.
+- El total de gastos detallados se refleja en el resumen y balance.
+- Meses cerrados impiden agregar, editar o eliminar gastos desde la aplicación.
+- Los gastos antiguos que estaban capturados como total diario se migran como “Gasto registrado anteriormente (sin detalle)” para conservar sus importes.
+
+USO
+1. Abre index.html en Chrome o Edge.
+2. Selecciona la carpeta Datos.
+3. Selecciona o crea un periodo mensual.
+4. Captura ingresos en Captura diaria.
+5. Registra cada compra o gasto en Compras y gastos, incluyendo el folio del ticket cuando exista.
+6. Revisa el desglose en Reporte PDF.
+7. Al terminar la revisión, bloquea el mes desde Meses anteriores.
+
+NOTA FISCAL
+El folio impreso en un ticket es una referencia interna útil para localizar el papel, pero no sustituye un CFDI. El contador debe determinar qué gastos cumplen los requisitos fiscales y conservar sus comprobantes. Esta aplicación es un auxiliar administrativo, no sustituye el sistema contable ni las obligaciones fiscales.
+
+ALMACENAMIENTO
+Los datos permanecen en Datos/copias-el-coco.json cuando se autoriza esa carpeta. Mantén respaldos independientes.

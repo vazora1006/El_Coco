@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#65330f">
+  <title>Copias El Coco | Control diario</title>
+  <link rel="icon" href="assets/logo-el-coco.webp">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/database.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo"><img src="assets/logo-el-coco.webp" alt="Logo Copias El Coco"></div>
+      <div><strong>Copias El Coco</strong><small>Control administrativo</small></div>
+    </div>
+    <nav class="nav">
+      <button class="nav-item active" data-view="inicio"><span class="nav-icon">⌂</span>Inicio</button>
+      <button class="nav-item" data-view="meses"><span class="nav-icon">▣</span>Meses anteriores</button>
+      <button class="nav-item" data-view="periodo"><span class="nav-icon">▦</span>Periodo y días</button>
+      <button class="nav-item" data-view="captura"><span class="nav-icon">☷</span>Captura diaria</button>
+      <button class="nav-item" data-view="gastos"><span class="nav-icon">＄</span>Compras y gastos</button>
+      <button class="nav-item" data-view="reporte"><span class="nav-icon">▤</span>Reporte PDF</button>
+      <button class="nav-item" data-view="datos"><span class="nav-icon">▣</span>Carpeta de datos</button>
+      <button class="nav-item" data-view="config"><span class="nav-icon">⚙</span>Configuración</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <span class="online-dot"></span><span id="storage-label">Almacenamiento local</span><small class="creator">Creado por VAZORA · Joel Vazquez</small>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><div class="overline">COPIAS EL COCO · ADMINISTRACIÓN</div><h1 id="view-title">Inicio</h1></div>
+      <div class="top-date" id="today-label"></div>
+    </header>
+
+    <section class="view active" id="view-inicio"><div class="tax-card"></div>
+      <div class="hero">
+        <div><div class="hero-kicker">RESUMEN DEL NEGOCIO</div><h2 id="hero-period">Tu control, en orden.</h2><p id="hero-range">Configura un periodo para comenzar a registrar.</p></div>
+        <div class="hero-logo"><img src="assets/logo-el-coco.webp" alt=""></div>
+      </div>
+      <div class="metric-grid">
+        <article class="metric"><span>Ingresos del periodo</span><strong id="sum-income">$0.00</strong><small>Entradas registradas</small></article>
+        <article class="metric"><span>Egresos del periodo</span><strong id="sum-expense">$0.00</strong><small>Salidas registradas</small></article>
+        <article class="metric metric-green"><span>Balance</span><strong id="sum-balance">$0.00</strong><small>Ingresos menos egresos</small></article>
+        <article class="metric"><span>Días habilitados</span><strong id="sum-days">0</strong><small id="sum-days-note">Sin periodo activo</small></article>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><div><h3>Últimos días del periodo</h3><p>Resumen de la captura diaria.</p></div><button class="btn btn-outline" data-go="captura">Abrir captura <b>→</b></button></div>
+        <div id="home-table" class="table-scroll"></div>
+      </div>
+      <div class="info-note"><b>Nota:</b> esta herramienta organiza registros administrativos. Los cálculos y obligaciones fiscales deben ser revisados por el contador.</div>
+    </section>
+
+    <section class="view" id="view-meses"><div class="tax-card" data-current=1></div>
+      <div class="intro"><h2>Historial mensual</h2><p>Consulta los periodos anteriores, revisa sus movimientos y vuelve a generar sus reportes. Los meses cerrados permanecen disponibles para consulta.</p></div>
+      <div class="panel">
+        <div class="panel-head"><div><h3>Archivo de meses</h3><p>Todos los periodos guardados en esta computadora.</p></div><span class="mini-pill" id="archive-count">0 periodos</span></div>
+        <div id="months-list" class="months-list empty">Todavía no hay meses guardados.</div>
+      </div>
+    </section>
+    <section class="view" id="view-periodo"><div class="tax-card"></div>
+      <div class="intro"><h2>Periodo y días de operación</h2><p>Indica el primer y último día del periodo. Los periodos nuevos usan los días de operación de Configuración. También puedes activar o desactivar fechas sueltas.</p></div>
+      <div class="panel">
+        <div class="fields">
+          <label>Fecha de inicio<input type="date" id="date-start"></label>
+          <label>Fecha final<input type="date" id="date-end"></label>
+        </div>
+        <div class="actions"><button class="btn btn-primary" id="make-period">Generar periodo</button><button class="btn btn-soft" id="current-month">Usar mes actual</button></div>
+        <div class="rule"></div>
+        <div class="panel-head"><div><h3>Días habilitados del periodo</h3><p id="days-count">Todavía no hay fechas configuradas.</p></div><span class="mini-pill" id="op-pill"></span></div>
+        <div class="actions" id="enable-row" hidden><select id="enable-date"></select><button class="btn btn-outline" id="enable-day">Activar fecha</button></div><div id="days-list" class="empty">Selecciona las fechas.</div>
+      </div>
+    </section>
+
+    <section class="view" id="view-captura"><div class="tax-card"></div>
+      <div class="intro"><h2>Captura diaria</h2><p>Registra el total de ingresos y egresos de cada día. No necesitas capturar cada copia o venta por separado.</p></div>
+      <div class="panel">
+        <div class="panel-head"><div><h3 id="capture-title">Sin periodo</h3><p id="capture-subtitle">Configura primero un periodo.</p></div><button class="btn btn-outline" data-go="periodo">Editar días</button></div>
+        <div id="capture-table" class="table-scroll empty">No hay fechas disponibles.</div>
+        <div id="capture-totals" class="totals"></div>
+        <div class="actions"><button class="btn btn-primary" id="save-daily">Guardar cambios</button><span class="save-message" id="save-message"></span></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-gastos"><div class="tax-card"></div>
+      <div class="intro"><h2>Compras y gastos</h2><p>Registra cada compra o salida de dinero con su concepto, importe y folio del ticket. Así tendrás el detalle de en qué se utilizó el dinero.</p></div>
+      <div class="panel">
+        <div class="panel-head"><div><h3>Registrar compra o gasto</h3><p>Un registro por cada ticket o gasto.</p></div><span class="mini-pill" id="expense-month-label">Sin periodo</span></div>
+        <div class="fields expense-fields">
+          <label>Fecha<select id="expense-date"></select></label>
+          <label>Folio del ticket<input type="text" id="expense-folio" maxlength="80" placeholder="Ej. 001845"></label>
+          <label class="wide-field">Descripción<input type="text" id="expense-concept" maxlength="160" placeholder="Ej. Paquete de hojas tamaño carta"></label>
+          <label>Importe ($)<input type="number" id="expense-amount" min="0.01" step="0.01" placeholder="0.00"></label>
+          <label class="wide-field">Observaciones (opcional)<input type="text" id="expense-notes" maxlength="240" placeholder="Proveedor, detalles u otra referencia"></label>
+        </div>
+        <div class="actions"><button class="btn btn-primary" id="add-expense">Guardar gasto</button><button class="btn btn-soft" id="cancel-edit" hidden>Cancelar edición</button><span class="save-message" id="expense-message"></span></div>
+        <div class="lock-banner" id="expense-locked-note" hidden>Este mes está cerrado. Puedes consultar los gastos, pero no agregar, editar ni eliminar registros.</div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><div><h3>Detalle de compras y gastos</h3><p>Los registros se guardan dentro del mes seleccionado.</p></div><span class="mini-pill" id="expense-count">0 registros</span></div>
+        <div class="expense-total"><span>Total de compras y gastos</span><strong id="expense-total">$0.00</strong></div>
+        <div id="expenses-list" class="table-scroll empty">Selecciona un mes para consultar sus gastos.</div>
+      </div>
+    </section>
+
+    <section class="view" id="view-reporte">
+      <div class="intro"><h2>Reporte del periodo</h2><p>Genera un documento limpio para imprimir o guardar como PDF y compartirlo con el contador.</p></div>
+      <div class="panel">
+        <div class="panel-head"><div><h3>Vista del reporte</h3><p>Se incluirán los días habilitados y los totales registrados.</p></div></div>
+        <div id="report-preview"></div>
+        <div class="actions"><button class="btn btn-primary" id="print-pdf">Generar PDF / Imprimir</button></div>
+        <p class="subtle">En la ventana de impresión, elige “Guardar como PDF”. Formato de página: carta.</p>
+      </div>
+    </section>
+
+    <section class="view" id="view-datos">
+      <div class="intro"><h2>Carpeta de datos</h2><p>Elige una carpeta visible de tu computadora para guardar el archivo de información separado del código de la aplicación.</p></div>
+      <div class="panel data-folder-panel">
+        <div class="folder-symbol">▰</div>
+        <div class="folder-copy"><h3 id="folder-status-title">Aún no has elegido una carpeta</h3><p id="folder-status">Por seguridad, Chrome no permite que una página escriba libremente en cualquier carpeta sin que tú la selecciones y autorices.</p></div>
+        <button class="btn btn-primary" id="choose-folder">Elegir carpeta de datos</button>
+      </div>
+      <div class="panel">
+        <h3>¿Dónde se guardan los datos?</h3>
+        <p class="body-copy">Cuando eliges la carpeta <b>Datos</b> que viene junto al programa, la aplicación crea y actualiza ahí el archivo <code>copias-el-coco.json</code>. Ese archivo contiene los periodos, las fechas, los importes y los folios. Puedes abrirlo con un editor de texto y copiarlo como cualquier otro archivo.</p>
+        <div class="path-example"><span>Copias El Coco/</span><br>├── Aplicacion (HTML, CSS, JS y logo)<br>└── <b>Datos/</b><br>&nbsp;&nbsp;&nbsp;&nbsp;└── copias-el-coco.json</div>
+        <p class="subtle">Chrome puede recordar el permiso de la carpeta, pero si lo revocas o cambias de navegador, tendrás que seleccionarla de nuevo. La aplicación conserva además una copia local de respaldo en el almacenamiento del navegador.</p>
+      </div>
+      <div class="panel">
+        <h3>Respaldo manual</h3><p class="body-copy">También puedes descargar una copia del archivo de datos cuando quieras.</p>
+        <div class="actions"><button class="btn btn-outline" id="download-json">Descargar archivo JSON</button><label class="btn btn-soft file-label">Importar JSON<input type="file" id="upload-json" accept=".json,application/json" hidden></label></div>
+      </div>
+      <div class="panel folio-panel">
+        <h3>Folio siguiente</h3><p class="body-copy">Los folios son consecutivos y no se reinician al cambiar de mes.</p>
+        <div class="fields single"><label>Próximo folio<input type="number" min="1" id="next-folio"></label><button class="btn btn-primary" id="save-folio">Guardar folio</button></div>
+      </div>
+    </section>
+    <section class="view" id="view-config"><div class="panel"><h3>🏢 Datos del contribuyente</h3><p class="body-copy">Aparecen en los registros y en el PDF. Los meses que cierres conservan los datos vigentes al cerrarlos.</p><div class="fields"><label>Nombre del contribuyente<input id="cfg-contribuyente" maxlength="160"></label><label>Nombre del negocio<input id="cfg-nombre" maxlength="80"></label><label>Razón social<input id="cfg-razon" maxlength="160"></label><label>RFC<input id="cfg-rfc" maxlength="15"></label><label>Código postal fiscal<input id="cfg-cp" maxlength="5" inputmode="numeric"></label><label>Régimen fiscal<input id="cfg-regimen" list="regimenes" maxlength="120"></label></div><datalist id="regimenes"><option value="601 General de Ley Personas Morales"><option value="603 Personas Morales con Fines no Lucrativos"><option value="605 Sueldos y Salarios"><option value="606 Arrendamiento"><option value="612 Personas Físicas con Actividades Empresariales y Profesionales"><option value="616 Sin obligaciones fiscales"><option value="621 Incorporación Fiscal"><option value="625 Actividades Empresariales a través de Plataformas Tecnológicas"><option value="626 Régimen Simplificado de Confianza"></datalist></div><div class="panel"><h3>🗓️ Días de operación</h3><p class="body-copy">Se aplican a periodos nuevos; no cambian los ya creados.</p><div class="days-list" id="cfg-days"></div><div class="actions"><button class="btn btn-primary" id="save-config">Guardar configuración</button></div></div></section>
+    <div class="step-nav"><button class="btn btn-outline" id="step-prev">← Anterior</button><span id="step-indicator">1 de 8</span><button class="btn btn-primary" id="step-next">Siguiente →</button></div>
+    <footer class="footer">Copias El Coco <span>·</span> Herramienta local de control administrativo</footer>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+</body>
+</html>
